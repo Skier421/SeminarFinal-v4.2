@@ -6,9 +6,6 @@ Main Flask Application
 import os
 os.environ['EVENTLET_HUB'] = 'poll'
 
-import eventlet
-eventlet.monkey_patch()
-
 import random
 import string
 import time
@@ -62,7 +59,7 @@ app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'seminarfinal-secret-key
 APP_VERSION = '4.1'
 
 # Initialize SocketIO
-socketio = SocketIO(app, cors_allowed_origins='*', async_mode='eventlet')
+socketio = SocketIO(app, cors_allowed_origins='*', async_mode='threading')
 
 # Game state tracking
 ROOM_USER_SIDS = {}
